@@ -2,8 +2,9 @@
 Description=Sync the to-do list every 10 minutes while on AC power
 
 [Timer]
-OnBootSec=2min
-OnUnitActiveSec=10min
+# Wall-clock schedule (not OnUnitActiveSec): when the service is skipped on
+# battery by ConditionACPower, the next run must still be scheduled.
+OnCalendar=*:0/10
 RandomizedDelaySec=30s
 # Timers never wake the machine from sleep; resume is covered by the
 # network hook (todo-sync-now.service).

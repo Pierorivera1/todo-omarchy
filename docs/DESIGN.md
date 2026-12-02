@@ -5,7 +5,8 @@ machines (desktop PC and laptop) through AWS DynamoDB. It is built for my own us
 and is meant to be published on GitHub and LinkedIn as a portfolio project (AWS + Go +
 an Omarchy shell plugin).
 
-Status: **design phase. Nothing is built yet.** See "Open decisions" at the bottom.
+Status: **v0.1 working on both machines** (desktop + laptop, sync tested both ways on
+2026-12-01). See "Open decisions" at the bottom.
 
 ---
 
@@ -153,7 +154,8 @@ Code layout:
   symlinked plugins.
 
 ### Sync triggers — `contrib/`
-- `todo-sync.timer` → `todo-sync.service` (systemd **user** units) every 10 min, with
+- `todo-sync.timer` → `todo-sync.service` (systemd **user** units) every 10 min on the
+  wall clock (`OnCalendar=*:0/10`, so skipped runs never stop the schedule), with
   `ConditionACPower=true`, so systemd starts nothing on battery.
 - `90-todo-sync`: a NetworkManager dispatcher hook (root, `make install-network-hook`). On
   `up` or full connectivity, it starts the user unit `todo-sync-now.service`.
@@ -237,9 +239,10 @@ list. New tasks go to the top.
 | 2026-11-30 | Policy adds `dynamodb:DescribeTimeToLive` (read-only) so `todo doctor` can check TTL |
 | 2026-11-30 | UI: **option B, Omarchy shell plugin panel** (user's preference, pending the RAM answer). Confirmed. |
 | 2026-11-30 | Root is used only for console setup and never gets access keys. Root MFA is optional (skip unless AWS requires it); if used, Google Authenticator. The app uses only the `todo-sync` key |
+| 2026-12-01 | NetworkManager hook installed on **both** machines (closes open decision 2) |
+| 2026-12-01 | Timer uses `OnCalendar=*:0/10` instead of `OnUnitActiveSec`, so runs skipped on battery can't stall it |
 
 ## 8. Open decisions
 1. Publishing layout. `omarchy plugin add <repo>` needs `manifest.json` at the repo root.
    Options: (a) a separate repo for the plugin, or (b) move `plugin/` to the root of this
    repo.
-2. Whether to install the NetworkManager hook (needs sudo) on each machine.
