@@ -41,9 +41,11 @@ and with **near-zero idle cost**: no daemon, no open connection, no server.
 ## Setup
 
 1. AWS (console, step by step): [`docs/aws/`](docs/aws/00-overview.md)
-2. Build and install: `make install` (binary, shell plugin, systemd timer)
-3. Optional, with root: `make install-network-hook` (sync after resume)
-4. Check: `todo doctor`
+2. Build and install: `make install` (binary, shell plugin enabled in the bar, systemd timer)
+3. Keybind: add the line from [`contrib/hypr/bindings.lua`](contrib/hypr/bindings.lua) to
+   `~/.config/hypr/bindings.lua` (`SUPER+SHIFT+L` toggles the panel)
+4. Optional, with root: `make install-network-hook` (sync after resume)
+5. Check: `todo doctor`
 
 Design notes and decisions: [`docs/DESIGN.md`](docs/DESIGN.md).
 

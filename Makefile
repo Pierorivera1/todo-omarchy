@@ -27,6 +27,9 @@ install-plugin:
 	omarchy plugin validate plugin
 	mkdir -p $(PLUGIN_DIR)
 	rsync -a --delete plugin/ $(PLUGIN_DIR)/
+	# Third-party plugins start disabled; enable and place next to the Pomodoro (idempotent).
+	omarchy plugin enable pierooo.todo --section centerEnd --after pierooo.pomodoro \
+		|| omarchy plugin enable pierooo.todo --section centerEnd
 
 install-units:
 	install -Dm644 -t $(UNIT_DIR) contrib/systemd/todo-sync.service contrib/systemd/todo-sync.timer contrib/systemd/todo-sync-now.service
