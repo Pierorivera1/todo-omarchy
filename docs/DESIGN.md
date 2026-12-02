@@ -241,6 +241,9 @@ list. New tasks go to the top.
 | 2026-11-30 | Root is used only for console setup and never gets access keys. Root MFA is optional (skip unless AWS requires it); if used, Google Authenticator. The app uses only the `todo-sync` key |
 | 2026-12-01 | NetworkManager hook installed on **both** machines (closes open decision 2) |
 | 2026-12-01 | Timer uses `OnCalendar=*:0/10` instead of `OnUnitActiveSec`, so runs skipped on battery can't stall it |
+| 2026-12-01 | Repo made **public**. Commits use the GitHub noreply email (history rewritten before going public). Secret scanning + push protection on |
+| 2026-12-01 | README: demo GIF + panel shot recorded from demo tasks with an offline wrapper; architecture diagram made with caru-ini/stack-diagram (light), source in `docs/images/architecture.html` |
+| 2026-12-01 | Plugin layout (open decision 1) left as `plugin/` for now; Piero handles Omarchy plugin publishing later |
 
 ## 8. Open decisions
 1. Publishing layout. `omarchy plugin add <repo>` needs `manifest.json` at the repo root.
