@@ -1,0 +1,11 @@
+# Never commit AWS credentials or key downloads
+*.csv
+.env
+.env.*
+credentials
+config.toml
+
+# Build output
+/bin/
+/dist/
+*.test

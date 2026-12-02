@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodic to-do sync with DynamoDB (only on AC power)
+Documentation=https://github.com/Pierorivera1/todo-omarchy
+# Checked by systemd itself: on battery nothing is started at all.
+ConditionACPower=true
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/todo sync
+Nice=10

@@ -1,0 +1,12 @@
+[Unit]
+Description=Sync the to-do list every 10 minutes while on AC power
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=10min
+RandomizedDelaySec=30s
+# Timers never wake the machine from sleep; resume is covered by the
+# network hook (todo-sync-now.service).
+
+[Install]
+WantedBy=timers.target

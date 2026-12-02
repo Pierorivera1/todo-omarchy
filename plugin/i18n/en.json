@@ -1,0 +1,9 @@
+{
+  "todo.tag": "TO-DO",
+  "todo.open": "OPEN",
+  "todo.doneToday": "DONE · CLEARS TOMORROW",
+  "todo.empty": "Nothing to do.",
+  "todo.placeholder": "New task",
+  "todo.offline": "not synced",
+  "todo.tooltip": { "one": "%1 open task", "other": "%1 open tasks" }
+}

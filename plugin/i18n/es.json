@@ -1,0 +1,9 @@
+{
+  "todo.tag": "PENDIENTES",
+  "todo.open": "ABIERTAS",
+  "todo.doneToday": "HECHAS · SE BORRAN MAÑANA",
+  "todo.empty": "Nada pendiente.",
+  "todo.placeholder": "Nueva tarea",
+  "todo.offline": "sin sincronizar",
+  "todo.tooltip": { "one": "%1 tarea abierta", "other": "%1 tareas abiertas" }
+}

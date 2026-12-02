@@ -1,0 +1,13 @@
+[Unit]
+Description=One-off to-do sync (after resume / network up)
+Documentation=https://github.com/Pierorivera1/todo-omarchy
+StartLimitIntervalSec=5min
+StartLimitBurst=6
+
+[Service]
+Type=oneshot
+# The network can report "up" a moment before DNS/routes work: retry twice.
+ExecStart=%h/.local/bin/todo sync
+Restart=on-failure
+RestartSec=15s
+Nice=10

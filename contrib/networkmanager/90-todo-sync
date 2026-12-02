@@ -1,0 +1,23 @@
+#!/bin/sh
+# NetworkManager dispatcher hook: pull the to-do list once whenever a
+# connection comes up. NetworkManager re-activates connections after
+# suspend, so this also covers "laptop woke up".
+#
+# Runs as root; it only asks the user's systemd instance to start
+# todo-sync-now.service (no credentials are read as root).
+# Installed by `make install-network-hook` (needs sudo).
+TODO_USER="@TODO_USER@"
+
+case "$2" in
+  up|vpn-up) ;;
+  connectivity-change) [ "$CONNECTIVITY_STATE" = "FULL" ] || exit 0 ;;
+  *) exit 0 ;;
+esac
+
+# Ignore loopback and virtual bridges.
+case "$1" in
+  lo|docker*|veth*|br-*|virbr*) exit 0 ;;
+esac
+
+systemctl --user --machine="$TODO_USER@" start --no-block todo-sync-now.service >/dev/null 2>&1 || true
+exit 0

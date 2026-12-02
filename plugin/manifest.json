@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "pierooo.todo",
+  "name": "To-do",
+  "version": "0.1.0",
+  "author": "pierooo",
+  "license": "MIT",
+  "description": "A minimalist, vim-driven to-do list that syncs between machines through AWS DynamoDB. Needs the `todo` binary.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "To-do",
+    "description": "Open tasks count; click for the list",
+    "category": "Productivity",
+    "aliases": ["todo", "tasks", "checklist"],
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "binary": "todo",
+      "hideWhenEmpty": false
+    },
+    "schema": [
+      { "key": "binary", "type": "string", "label": "Path to the todo binary", "defaultValue": "todo" },
+      { "key": "hideWhenEmpty", "type": "boolean", "label": "Hide the bar icon when nothing is open", "defaultValue": false }
+    ]
+  }
+}
